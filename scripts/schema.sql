@@ -80,3 +80,17 @@ create table if not exists veille_runs (
   detail text,
   created_at timestamptz not null default now()
 );
+
+-- Veille concurrentielle : concurrents, partenaires et clients potentiels
+-- suivis par client (src/lib/veille/acteurs.ts, créée aussi à la volée).
+-- Alimentée par scripts/seed-acteurs.mjs ou à la demande par l'outil MCP
+-- fiche_acteur (qui résume une url et enregistre la fiche).
+create table if not exists veille_acteurs (
+  client_slug text not null,
+  id text not null,
+  type text not null,
+  data jsonb not null,
+  first_seen timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (client_slug, id)
+);

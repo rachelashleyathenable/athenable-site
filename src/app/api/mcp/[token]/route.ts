@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { VEILLE_PROFILES } from "@/lib/veille/profiles";
+import { VEILLE_PROFILES, getVeilleProfile } from "@/lib/veille/profiles";
 import { readVeille } from "@/lib/veille/run";
+import { listActeurs, getOrBuildFiche, ActeurIntrouvable } from "@/lib/veille/acteurs";
 
 // Connecteur Claude (serveur MCP, transport "Streamable HTTP", réponses JSON).
 // URL à ajouter dans Claude > Customize > Connectors :
@@ -19,6 +20,36 @@ const TOOLS = [
       "Renvoie la dernière veille financement du client (subventions, appels à projets, prix, fondations) : nom, organisme, montant, échéance, statut, pourquoi c'est pertinent, conditions, lien officiel et date de vérification. La veille est mise à jour automatiquement chaque semaine par Athenable.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: "veille_concurrentielle",
+    title: "Veille concurrentielle",
+    description:
+      "Liste les concurrents, partenaires et clients potentiels suivis pour ce client, avec leurs dernières nouveautés.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        type: { type: "string", enum: ["concurrent", "partenaire", "client"], description: "Filtre optionnel par type d'acteur" },
+        limite: { type: "integer", minimum: 1, maximum: 50, default: 20, description: "Nombre maximum d'acteurs renvoyés (défaut 20)" },
+      },
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: "fiche_acteur",
+    title: "Fiche acteur",
+    description: "Renvoie la fiche détaillée d'un acteur (concurrent, partenaire ou client) suivi pour ce client.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        nom: { type: "string", description: "Nom de l'acteur" },
+        url: { type: "string", description: "URL du site de l'acteur, utilisée uniquement si la fiche n'existe pas encore" },
+      },
+      required: ["nom"],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: false, openWorldHint: true },
   },
 ];
 
@@ -58,20 +89,62 @@ async function handle(msg: RpcRequest, slug: string) {
       return ok({ tools: TOOLS });
     case "tools/call": {
       const name = msg.params?.name;
-      if (name !== "veille_financement") return fail(-32602, `Outil inconnu : ${String(name)}`);
-      try {
-        const data = await readVeille(slug);
-        return ok({
-          content: [{ type: "text", text: JSON.stringify(data) }],
-          structuredContent: data,
-          isError: false,
-        });
-      } catch (err) {
-        return ok({
-          content: [{ type: "text", text: `La veille n'a pas pu être lue : ${err instanceof Error ? err.message : String(err)}` }],
-          isError: true,
-        });
+      const args = (msg.params?.arguments ?? {}) as Record<string, unknown>;
+      if (name === "veille_financement") {
+        try {
+          const data = await readVeille(slug);
+          return ok({
+            content: [{ type: "text", text: JSON.stringify(data) }],
+            structuredContent: data,
+            isError: false,
+          });
+        } catch (err) {
+          return ok({
+            content: [{ type: "text", text: `La veille n'a pas pu être lue : ${err instanceof Error ? err.message : String(err)}` }],
+            isError: true,
+          });
+        }
       }
+      if (name === "veille_concurrentielle") {
+        try {
+          const data = await listActeurs(slug, { type: args.type, limite: args.limite });
+          return ok({
+            content: [{ type: "text", text: JSON.stringify(data) }],
+            structuredContent: data,
+            isError: false,
+          });
+        } catch (err) {
+          return ok({
+            content: [{ type: "text", text: `La veille concurrentielle n'a pas pu être lue : ${err instanceof Error ? err.message : String(err)}` }],
+            isError: true,
+          });
+        }
+      }
+      if (name === "fiche_acteur") {
+        const nom = typeof args.nom === "string" ? args.nom.trim() : "";
+        if (!nom) {
+          return ok({ content: [{ type: "text", text: "Le paramètre « nom » est requis." }], isError: true });
+        }
+        const url = typeof args.url === "string" && args.url.trim() ? args.url.trim() : undefined;
+        try {
+          const context = getVeilleProfile(slug)?.description ?? "";
+          const data = await getOrBuildFiche(slug, context, nom, url);
+          return ok({
+            content: [{ type: "text", text: JSON.stringify(data) }],
+            structuredContent: data,
+            isError: false,
+          });
+        } catch (err) {
+          if (err instanceof ActeurIntrouvable) {
+            return ok({ content: [{ type: "text", text: "acteur introuvable" }], isError: true });
+          }
+          return ok({
+            content: [{ type: "text", text: `La fiche n'a pas pu être construite : ${err instanceof Error ? err.message : String(err)}` }],
+            isError: true,
+          });
+        }
+      }
+      return fail(-32602, `Outil inconnu : ${String(name)}`);
     }
     default:
       return fail(-32601, `Méthode non prise en charge : ${msg.method}`);
