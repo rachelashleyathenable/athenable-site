@@ -64,46 +64,12 @@ export default async function ServicesPage({
   const t = await getTranslations("services");
 
   const experiences = [
-    { title: t("entrepreneurTitle"), hoverLabel: t("entrepreneurHover"), href: "/entrepreneur" },
     { title: t("businessTitle"), hoverLabel: t("businessHover"), href: siteConfig.businessLoginUrl },
+    { title: t("entrepreneurTitle"), hoverLabel: t("entrepreneurHover"), href: "/entrepreneur" },
   ];
 
   return (
     <>
-      {/* NOTRE MÉTHODE */}
-      <section className="relative overflow-hidden py-32 text-white sm:py-40">
-        <VideoBackground src="/apropos-bg.mp4" />
-        <div aria-hidden="true" className="absolute inset-0 bg-navy/70" />
-        <div className="relative mx-auto max-w-[680px] px-5 text-center sm:px-8">
-          <div className="mb-7 flex items-center justify-center gap-3">
-            <span className="text-sm font-bold tracking-[0.16em] text-blue-light uppercase">
-              {t("methodKicker")}
-            </span>
-          </div>
-
-          <p className="mb-8 font-display text-[clamp(22px,2.6vw,28px)] leading-[1.35] text-white">
-            {t("methodP1")}
-          </p>
-          <p className="mb-8 text-[17px] leading-relaxed text-white/72">{t("methodP2")}</p>
-          <p className="mb-12 font-display text-lg font-medium text-blue-light">{t("methodP3")}</p>
-
-          <Button href={siteConfig.methodologyUrl} variant="white">
-            {t("methodCta")}
-          </Button>
-        </div>
-      </section>
-
-      {/* SLOGAN */}
-      <section className="py-20">
-        <div className="mx-auto max-w-[680px] px-5 text-center sm:px-8">
-          <p className="font-display text-[clamp(26px,3.2vw,36px)] leading-tight text-navy">
-            {t("slogan1")}
-            <br />
-            {t("slogan2")}
-          </p>
-        </div>
-      </section>
-
       {/* CHOISISSEZ VOTRE EXPÉRIENCE */}
       <section className="relative overflow-hidden py-28 text-white sm:py-32">
         <VideoBackground src="/experience-bg.mp4" />
@@ -126,6 +92,40 @@ export default async function ServicesPage({
               />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* SLOGAN */}
+      <section className="py-20">
+        <div className="mx-auto max-w-[680px] px-5 text-center sm:px-8">
+          <p className="font-display text-[clamp(26px,3.2vw,36px)] leading-tight text-navy">
+            {t("slogan1")}
+            <br />
+            {t("slogan2")}
+          </p>
+        </div>
+      </section>
+
+      {/* NOTRE MÉTHODE */}
+      <section className="relative overflow-hidden py-32 text-white sm:py-40">
+        <VideoBackground src="/apropos-bg.mp4" />
+        <div aria-hidden="true" className="absolute inset-0 bg-navy/70" />
+        <div className="relative mx-auto max-w-[680px] px-5 text-center sm:px-8">
+          <div className="mb-7 flex items-center justify-center gap-3">
+            <span className="text-sm font-bold tracking-[0.16em] text-blue-light uppercase">
+              {t("methodKicker")}
+            </span>
+          </div>
+
+          <p className="mb-8 font-display text-[clamp(22px,2.6vw,28px)] leading-[1.35] text-white">
+            {t("methodP1")}
+          </p>
+          <p className="mb-8 text-[17px] leading-relaxed text-white/72">{t("methodP2")}</p>
+          <p className="mb-12 font-display text-lg font-medium text-blue-light">{t("methodP3")}</p>
+
+          <Button href={siteConfig.methodologyUrl} variant="white">
+            {t("methodCta")}
+          </Button>
         </div>
       </section>
     </>
