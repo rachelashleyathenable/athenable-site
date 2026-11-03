@@ -1,5 +1,6 @@
 import { sql } from "@/lib/db";
 import { getVeilleProfile, type VeilleProfile } from "./profiles";
+import { getAnthropicApiKey } from "./anthropic-key";
 
 // Veille financement : Claude (clé ANTHROPIC_API_KEY du site, jamais exposée)
 // cherche sur le web les appels ouverts pour un client, puis on les range dans
@@ -111,9 +112,8 @@ const SUBMIT_TOOL = {
 // l'API) plutot que de demander au modele d'ecrire du JSON en texte libre : ce dernier
 // produisait de temps en temps une syntaxe invalide (virgule manquante, etc.) impossible
 // a corriger de facon fiable cote serveur.
-async function callClaude(prompt: string): Promise<Record<string, unknown>[]> {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw new Error("ANTHROPIC_API_KEY manquante");
+async function callClaude(prompt: string, slug: string): Promise<Record<string, unknown>[]> {
+  const apiKey = getAnthropicApiKey(slug);
   const messages: { role: "user" | "assistant"; content: unknown }[] = [{ role: "user", content: prompt }];
   // La recherche web peut s'interrompre ("pause_turn") avant l'appel final a submit_fundings.
   for (let i = 0; i < 6; i++) {
@@ -145,17 +145,37 @@ async function callClaude(prompt: string): Promise<Record<string, unknown>[]> {
   throw new Error("Le modèle n'a pas appelé submit_fundings");
 }
 
-function mapFundings(raw: Record<string, unknown>[], today: string): Funding[] {
+type ExistingFunding = { id: string; nom: string; organisme: string; lien: string };
+
+// Le modele reformule parfois legerement "nom"/"organisme" d'un passage a l'autre pour
+// le meme appel reel, ce qui changerait l'id (slugify(organisme+nom)) et creerait un
+// doublon au lieu d'une mise a jour. On retrouve l'id existant par lien officiel (le
+// plus stable), sinon par organisme+nom normalises, avant de retomber sur le slug.
+function normKey(s: string) {
+  return s
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+function mapFundings(raw: Record<string, unknown>[], today: string, existing: ExistingFunding[]): Funding[] {
   const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+  const byLien = new Map(existing.filter((e) => e.lien).map((e) => [normKey(e.lien), e.id]));
+  const byName = new Map(existing.map((e) => [`${normKey(e.organisme)}|${normKey(e.nom)}`, e.id]));
   return raw
     .filter((r) => str(r.nom))
     .map((r, i) => {
       const statut = str(r.statut_appel);
       const lien = str(r.lien);
+      const lienOk = /^https?:\/\//.test(lien) ? lien : "";
+      const nom = str(r.nom);
+      const organisme = str(r.organisme);
+      const matchedId = (lienOk && byLien.get(normKey(lienOk))) || byName.get(`${normKey(organisme)}|${normKey(nom)}`);
       return {
-        id: slugify(`${str(r.organisme)} ${str(r.nom)}`) || `appel-${i + 1}`,
-        nom: str(r.nom),
-        organisme: str(r.organisme),
+        id: matchedId || slugify(`${organisme} ${nom}`) || `appel-${i + 1}`,
+        nom,
+        organisme,
         region: str(r.region),
         montant: str(r.montant) || "à vérifier",
         echeance: str(r.echeance) || "à vérifier",
@@ -163,7 +183,7 @@ function mapFundings(raw: Record<string, unknown>[], today: string): Funding[] {
         pourquoi: str(r.pourquoi),
         eligibilite: Array.isArray(r.eligibilite) ? r.eligibilite.map(str).filter(Boolean).slice(0, 5) : [],
         attention: str(r.attention),
-        lien: /^https?:\/\//.test(lien) ? lien : "",
+        lien: lienOk,
         verifie: today,
         priorite: i + 1,
       };
@@ -176,12 +196,13 @@ export async function runVeille(slug: string) {
   await ensureTables();
   const today = new Date().toISOString().slice(0, 10);
   const knownRows = (await sql`
-    select data->>'nom' as nom from veille_financement
+    select id, data->>'nom' as nom, data->>'organisme' as organisme, data->>'lien' as lien
+    from veille_financement
     where client_slug = ${slug} and updated_at > now() - interval '60 days'
-  `) as { nom: string }[];
+  `) as ExistingFunding[];
   try {
-    const raw = await callClaude(buildPrompt(profile, today, knownRows.map((r) => r.nom)));
-    const fundings = mapFundings(raw, today);
+    const raw = await callClaude(buildPrompt(profile, today, knownRows.map((r) => r.nom)), slug);
+    const fundings = mapFundings(raw, today, knownRows);
     for (const f of fundings) {
       await sql`
         insert into veille_financement (client_slug, id, data)

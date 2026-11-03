@@ -1,4 +1,5 @@
 import { sql } from "@/lib/db";
+import { getAnthropicApiKey } from "./anthropic-key";
 
 // Veille concurrentielle : contrairement à veille_financement (recherche web
 // automatique hebdomadaire), la liste des acteurs (concurrents, partenaires,
@@ -190,9 +191,8 @@ const FICHE_TOOL = {
   },
 };
 
-async function summarizeActeur(nom: string, url: string, pageText: string, clientContext: string) {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw new Error("ANTHROPIC_API_KEY manquante");
+async function summarizeActeur(slug: string, nom: string, url: string, pageText: string, clientContext: string) {
+  const apiKey = getAnthropicApiKey(slug);
   const prompt = `Tu analyses un acteur (concurrent, partenaire ou client potentiel) pour ce projet :
 ${clientContext}
 
@@ -259,7 +259,7 @@ export async function getOrBuildFiche(
   const pageText = await fetchPageText(url).catch((err) => {
     throw new Error(`Impossible de lire ${url} : ${err instanceof Error ? err.message : String(err)}`);
   });
-  const raw = await summarizeActeur(nom, url, pageText, clientContext);
+  const raw = await summarizeActeur(slug, nom, url, pageText, clientContext);
   const today = new Date().toISOString().slice(0, 10);
   const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
   const arr = (v: unknown) => (Array.isArray(v) ? v.map(str).filter(Boolean).slice(0, 6) : []);
