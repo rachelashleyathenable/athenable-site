@@ -124,3 +124,14 @@ create table if not exists client_assets (
   data_base64 text not null,
   created_at timestamptz not null default now()
 );
+
+-- Demande de compte "Athenable pour entreprise" (MedTech Innovation Suite),
+-- page /entreprise/creer-un-compte. Athenable crée le compte manuellement
+-- après l'appel Calendly et le paiement (cf. CLIENT_<SLUG>_CODE existant).
+create table if not exists medtech_signup_requests (
+  id serial primary key,
+  name text not null,
+  company text not null,
+  email text not null,
+  created_at timestamptz not null default now()
+);

@@ -30,8 +30,7 @@ export async function SolutionsSection() {
             <h3 className="mb-1 font-display text-xl font-bold text-navy">{t("card1Title")}</h3>
             <p className="mb-4 text-sm font-semibold text-blue">{t("card1Tagline")}</p>
             <p className="mb-6 text-[15px] leading-relaxed text-ink-muted">{t("card1Text")}</p>
-            {/* TODO étape 4 : pointer vers la page "Create an account" MedTech dédiée une fois construite. */}
-            <Link href={siteConfig.businessLoginUrl} className="text-sm font-semibold text-blue hover:underline">
+            <Link href="/entreprise/creer-un-compte" className="text-sm font-semibold text-blue hover:underline">
               {t("card1Cta")} →
             </Link>
           </article>
