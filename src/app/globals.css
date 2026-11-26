@@ -63,3 +63,38 @@ body {
     transform: translateY(0);
   }
 }
+
+/* Scène 3D de l'accueil (src/components/home/scene-3d.tsx) : repli sur images
+   fixes si `prefers-reduced-motion` ou pas de WebGL (classe posée sur <html>). */
+.no-3d .scene-stage-host,
+.no-3d .scene-node-labels {
+  display: none;
+}
+
+.scene-fallback {
+  display: none;
+}
+
+.no-3d .scene-fallback {
+  display: block;
+}
+
+.scene-node-labels .node-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1px solid var(--color-line-on-navy);
+  background: rgba(13, 24, 48, 0.55);
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  backdrop-filter: blur(2px);
+  transition: opacity 0.2s ease;
+}
+
+.scene-node-labels .node-label--core {
+  border-color: var(--color-icy);
+  color: var(--color-icy);
+}
