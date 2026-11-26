@@ -45,21 +45,18 @@ export const CLIENTS: readonly Client[] = [
         title: "Communication",
         description:
           "Posts, calendrier de publication, newsletter et statistiques HubSpot.",
-        externalUrl: "https://claude.ai/artifact/9a8r2uej2e96whyEmYrP19",
       },
       {
         id: "minova-design",
         title: "Design",
         description:
           "Prompts Firefly, retouches Adobe, modélisation 3D, workshop et page du QR code.",
-        externalUrl: "https://claude.ai/artifact/YMJ2NNZY6UnHeAg926Kgsj",
       },
       {
         id: "minova-business-plan",
         title: "Business plan",
         description:
           "Business plan, documents et veille financement automatique.",
-        externalUrl: "https://claude.ai/artifact/87EE3f5UKX31Rpv3eVXA5u",
       },
     ],
   },

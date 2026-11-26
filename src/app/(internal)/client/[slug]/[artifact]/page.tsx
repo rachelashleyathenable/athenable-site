@@ -8,13 +8,17 @@ import {
 } from "@/lib/clients";
 import NovaHeritageClient from "@/components/artifacts/nova-heritage-client";
 import StructurationClient from "@/components/artifacts/structuration-client";
+import MinovaBusinessPlanClient from "@/components/artifacts/minova-business-plan-client";
+import MinovaCommunicationClient from "@/components/artifacts/minova-communication-client";
+import MinovaDesignClient from "@/components/artifacts/minova-design-client";
 
 // Aiguillage id d'artéfact -> composant. Ajouter un artéfact = une entrée ici.
-// Les artéfacts avec `externalUrl` (ex. les outils Minova) ne passent jamais par
-// cette page : la carte ouvre directement l'URL externe.
 const ARTIFACT_COMPONENTS: Record<string, ComponentType> = {
   "nova-heritage-app": NovaHeritageClient,
   "structuration-app": StructurationClient,
+  "minova-business-plan": MinovaBusinessPlanClient,
+  "minova-communication": MinovaCommunicationClient,
+  "minova-design": MinovaDesignClient,
 };
 
 export default async function ClientArtifactPage({

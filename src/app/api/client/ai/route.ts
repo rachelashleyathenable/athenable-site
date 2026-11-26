@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { CLIENT_COOKIE, verifySessionToken } from "@/lib/clients";
+import { getAnthropicApiKey } from "@/lib/veille/anthropic-key";
 
 // Proxy authentifié vers l'API Messages d'Anthropic. Dans le runtime des
 // artéfacts Claude, `fetch("https://api.anthropic.com/v1/messages")` est
@@ -15,8 +16,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) {
+  let apiKey: string;
+  try {
+    apiKey = getAnthropicApiKey(slug);
+  } catch {
     return NextResponse.json(
       { error: "server_misconfigured" },
       { status: 500 },

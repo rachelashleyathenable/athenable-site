@@ -94,3 +94,33 @@ create table if not exists veille_acteurs (
   updated_at timestamptz not null default now(),
   primary key (client_slug, id)
 );
+
+-- Base de données générique façon Firestore (collections/documents), pour
+-- réhéberger des artéfacts Claude dont le runtime dépend de window.claude.use("db")
+-- (collections, orderBy/limit, onSnapshot) plutôt que du simple window.storage
+-- clé-valeur de client_kv. "app" namespace par outil (ex: "minova-business-plan")
+-- pour que plusieurs outils du même client ne se marchent pas dessus.
+-- Voir src/lib/clientdb/db.ts et src/app/api/client/db/route.ts.
+create table if not exists client_docs (
+  client_slug text not null,
+  app text not null,
+  collection text not null,
+  doc_id text not null,
+  data jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (client_slug, app, collection, doc_id)
+);
+
+-- Images/fichiers uploadés depuis un artéfact réhébergé (équivalent de
+-- window.claude.use("assets")). Stockage en base64 (pas de service de blob
+-- configuré) ; servi via /_blob/[id] (chemin en dur attendu par l'artéfact).
+create table if not exists client_assets (
+  id text primary key,
+  client_slug text not null,
+  app text not null,
+  mime text not null,
+  filename text,
+  data_base64 text not null,
+  created_at timestamptz not null default now()
+);

@@ -48,6 +48,13 @@ export async function proxy(request: NextRequest) {
     return authResponse ?? NextResponse.next();
   }
 
+  // /_blob/<id> sert les images des artéfacts réhébergés (chemin en dur
+  // attendu par leur HTML). Le middleware i18n ne doit pas y toucher : sans
+  // cette exclusion il réécrit en /fr/_blob/<id>, qui n'existe pas (404).
+  if (pathname.startsWith("/_blob")) {
+    return NextResponse.next();
+  }
+
   return intlMiddleware(request);
 }
 
@@ -56,6 +63,7 @@ export const config = {
     "/admin/:path*",
     "/api/seo/:path*",
     "/client/:path*",
+    "/_blob/:path*",
     "/((?!api|studio|_next|.*\\..*).*)",
   ],
 };
