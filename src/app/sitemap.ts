@@ -4,7 +4,7 @@ import { POSTS_QUERY } from "@/sanity/queries";
 import { siteConfig } from "@/lib/site-config";
 import { routing } from "@/i18n/routing";
 
-const staticRoutes = ["", "/a-propos", "/services", "/blog", "/contact"];
+const staticRoutes = ["", "/a-propos", "/services", "/blog", "/contact", "/academy"];
 
 function localePath(locale: string, route: string) {
   return locale === routing.defaultLocale ? route : `/${locale}${route}`;

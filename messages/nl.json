@@ -4,11 +4,14 @@
     "description": "Athenable ontleedt ESG-rapporten om de zakelijke kansen bloot te leggen die bedrijven nog niet hebben ontdekt."
   },
   "nav": {
-    "home": "Home",
-    "services": "Diensten",
-    "about": "Over ons",
-    "blog": "Onze artikelen",
-    "start": "Aan de slag"
+    "clientLogin": "Client Login",
+    "blog": "Blog",
+    "academy": "Academy"
+  },
+  "academy": {
+    "metaTitle": "Athenable Academy",
+    "title": "Athenable Academy",
+    "inPreparation": "In voorbereiding."
   },
   "footer": {
     "tagline1": "Verruim uw visie.",

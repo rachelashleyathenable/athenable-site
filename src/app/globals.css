@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --color-navy: #0b2447;
-  --color-navy-2: #123468;
-  --color-blue: #1b5fad;
-  --color-blue-light: #7fa8e0;
-  --color-ice: #f4f6fa;
-  --color-ink: #0f2f5c;
-  --color-ink-muted: #52627d;
-  --color-line: rgba(15, 47, 92, 0.1);
+  /* Palette validée sur la maquette athenable-site-maquette (site.css) */
+  --color-navy: #142442;
+  --color-navy-2: #0d1830;
+  --color-blue: #2459b8;
+  --color-blue-light: #6389d9;
+  --color-icy: #bfd3ff;
+  --color-ice: #f5f8fc;
+  --color-ink: #142442;
+  --color-ink-muted: #5b6f91;
+  --color-line: #e2e9f3;
   --color-line-on-navy: rgba(255, 255, 255, 0.12);
 }
 
@@ -17,6 +19,7 @@
   --color-navy-2: var(--color-navy-2);
   --color-blue: var(--color-blue);
   --color-blue-light: var(--color-blue-light);
+  --color-icy: var(--color-icy);
   --color-ice: var(--color-ice);
   --color-ink: var(--color-ink);
   --color-ink-muted: var(--color-ink-muted);

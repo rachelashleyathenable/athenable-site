@@ -50,10 +50,10 @@ export default async function AProposPage({
           </h2>
 
           <div className="aspect-video w-full overflow-hidden rounded-2xl bg-ice">
-            {siteConfig.visionVideoId ? (
+            {siteConfig.sppVideoId ? (
               <iframe
                 className="h-full w-full"
-                src={`https://www.youtube.com/embed/${siteConfig.visionVideoId}`}
+                src={`https://www.youtube.com/embed/${siteConfig.sppVideoId}`}
                 title={t("visionTitle")}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen

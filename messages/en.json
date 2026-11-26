@@ -4,11 +4,14 @@
     "description": "Athenable dissects ESG reports to reveal the business opportunities companies haven't found yet."
   },
   "nav": {
-    "home": "Home",
-    "services": "Services",
-    "about": "About",
-    "blog": "Our articles",
-    "start": "Get started"
+    "clientLogin": "Client Login",
+    "blog": "Blog",
+    "academy": "Academy"
+  },
+  "academy": {
+    "metaTitle": "Athenable Academy",
+    "title": "Athenable Academy",
+    "inPreparation": "In preparation."
   },
   "footer": {
     "tagline1": "Broaden your vision.",

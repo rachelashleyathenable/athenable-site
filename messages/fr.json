@@ -4,11 +4,14 @@
     "description": "Athenable décortique les rapports ESG pour révéler les opportunités business que les entreprises n'ont pas encore trouvées."
   },
   "nav": {
-    "home": "Accueil",
-    "services": "Services",
-    "about": "À propos",
-    "blog": "Nos articles",
-    "start": "Commencer"
+    "clientLogin": "Client Login",
+    "blog": "Blog",
+    "academy": "Academy"
+  },
+  "academy": {
+    "metaTitle": "Athenable Academy",
+    "title": "Athenable Academy",
+    "inPreparation": "En préparation."
   },
   "footer": {
     "tagline1": "Élargissez votre vision.",
