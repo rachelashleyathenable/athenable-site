@@ -1,8 +1,10 @@
 /* Athenable — shared navigation, footer, embeds and front-end mocks.
    IMPORTANT FOR IMPLEMENTATION:
-   - Login, account creation and academy progress below are FRONT-END MOCKS for the prototype.
-   - Real authentication (username + access code), account storage and progress tracking
-     must be implemented server-side. Never check codes or store client data in this file.
+   - Login now calls the real server-side check (/api/client/login, single
+     shared access code per client — see src/lib/clients.ts).
+   - Account creation and academy progress below are still FRONT-END MOCKS.
+     Account storage and progress tracking must be implemented server-side.
+     Never check codes or store client data in this file.
 */
 (function () {
   // ---- Links and embeds: edit here -------------------------------------
@@ -179,15 +181,39 @@
     });
   }
 
-  // --- Client login (MOCK) ---------------------------------------------
+  // --- Client login ------------------------------------------------------
+  // Real server-side check: a single shared access code identifies the
+  // client (no separate per-user account). The username field is kept for
+  // the UI but isn't verified.
   var login = document.getElementById('login-form');
   if (login) {
     login.addEventListener('submit', function (e) {
       e.preventDefault();
-      var user = (login.querySelector('[name="username"]').value || '').trim().toLowerCase();
+      var code = (login.querySelector('[name="code"]').value || '').trim();
       var msg = document.getElementById('login-message');
-      if (!user) { msg.textContent = 'Please enter your username and access code.'; msg.hidden = false; return; }
-      window.location.href = R + 'medtech-space.html'; // prototype routing; real routing comes from the server
+      msg.hidden = true;
+      if (!code) { msg.textContent = 'Please enter your access code.'; msg.hidden = false; return; }
+      var btn = login.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      fetch('/api/client/login', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ code: code })
+      }).then(function (r) {
+        return r.json().then(function (data) { return { ok: r.ok, data: data }; });
+      }).then(function (res) {
+        if (!res.ok) {
+          msg.textContent = 'Invalid access code.';
+          msg.hidden = false;
+          if (btn) btn.disabled = false;
+          return;
+        }
+        window.location.href = res.data.redirect;
+      }).catch(function () {
+        msg.textContent = 'Connection error — please try again.';
+        msg.hidden = false;
+        if (btn) btn.disabled = false;
+      });
     });
   }
 
