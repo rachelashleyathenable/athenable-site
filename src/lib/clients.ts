@@ -41,22 +41,20 @@ export const CLIENTS: readonly Client[] = [
     name: "Minova",
     artifacts: [
       {
-        id: "minova-communication",
-        title: "Communication",
-        description:
-          "Posts, calendrier de publication, newsletter et statistiques HubSpot.",
+        id: "minova-business-plan",
+        title: "Business plan",
+        description: "Plan, chiffres, financement et documentation du projet.",
       },
       {
         id: "minova-design",
         title: "Design",
         description:
-          "Prompts Firefly, retouches Adobe, modélisation 3D, workshop et page du QR code.",
+          "BD, Adobe Firefly, conception 3D, plan des lunettes, workshops et bibliographie.",
       },
       {
-        id: "minova-business-plan",
-        title: "Business plan",
-        description:
-          "Business plan, documents et veille financement automatique.",
+        id: "minova-communication",
+        title: "Communication",
+        description: "Réseaux sociaux, newsletter et contenus de la marque.",
       },
     ],
   },

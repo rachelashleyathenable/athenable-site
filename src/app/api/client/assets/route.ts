@@ -8,7 +8,7 @@ import { CLIENT_COOKIE, verifySessionToken } from "@/lib/clients";
 // renvoie un id. Servi ensuite via /_blob/[id] (chemin en dur attendu par les
 // artéfacts réhébergés, ex: <img src="/_blob/<id>">).
 
-const MAX_BYTES = 6 * 1024 * 1024;
+const MAX_BYTES = 20 * 1024 * 1024; // aligné sur la limite annoncée par l'outil Design ("20 Mo maximum")
 
 let tableReady = false;
 async function ensureTable() {

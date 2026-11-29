@@ -124,3 +124,44 @@ create table if not exists client_assets (
   data_base64 text not null,
   created_at timestamptz not null default now()
 );
+
+-- Jeton OAuth Google par client (un seul compte Google couvre les 3 outils
+-- Minova). access_token/refresh_token chiffrés au repos (src/lib/oauth-crypto.ts).
+-- Voir src/lib/google-oauth.ts.
+create table if not exists client_oauth_tokens (
+  client_slug text not null,
+  provider text not null,
+  access_token text not null,
+  refresh_token text not null,
+  expires_at timestamptz not null,
+  scope text not null,
+  connected_email text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (client_slug, provider)
+);
+
+-- État de la synchronisation Google Drive par (client, outil) : dossier Drive
+-- associé et résultat de la dernière synchro. Voir src/lib/drive-sync.ts.
+create table if not exists client_drive_sync (
+  client_slug text not null,
+  app text not null,
+  folder_id text,
+  last_synced_at timestamptz,
+  last_status text,
+  last_error text,
+  updated_at timestamptz not null default now(),
+  primary key (client_slug, app)
+);
+
+-- Correspondance entre une ressource locale (collection de documents ou
+-- fichier uploadé) et le fichier Google Drive déjà créé pour elle, pour mettre
+-- à jour au lieu de dupliquer à chaque synchro.
+create table if not exists client_drive_files (
+  client_slug text not null,
+  app text not null,
+  ref_key text not null,
+  drive_file_id text not null,
+  updated_at timestamptz not null default now(),
+  primary key (client_slug, app, ref_key)
+);
