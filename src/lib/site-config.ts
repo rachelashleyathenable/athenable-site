@@ -8,10 +8,14 @@ export const siteConfig = {
   instagram: "https://www.instagram.com/a.thenable/",
   youtube: "https://www.youtube.com/@athenable-v4r",
   communityUrl: "https://www.reddit.com/r/AnalyseEtDecision",
-  // TODO: remplacer par l'ID de la vidéo YouTube de démonstration (partie après "v=" dans l'URL)
+  linkedinGroup: "https://www.linkedin.com/groups/35150004/",
+  // TODO: remplacer par l'ID de la vidéo YouTube de l'hologramme (section Origin de l'accueil)
   demoVideoId: "",
-  // TODO: remplacer par l'ID de la vidéo YouTube "Découvrez notre vision" (page À propos)
-  visionVideoId: "",
+  // TODO: remplacer par l'ID de la vidéo YouTube de la démonstration SPP de 60s (section "In action")
+  sppVideoId: "",
+  // TODO: URL du prototype Lovable de Rachel (slot "Technology"). Laisser vide tant qu'il n'est pas prêt —
+  // ne jamais construire de fausse démo à la place.
+  lovableDemoUrl: "",
   methodologyUrl: "https://www.reddit.com/r/AnalyseEtDecision",
   // En attendant que l'app Athenable Starter soit prête, redirige vers le groupe LinkedIn communautaire
   starterAppUrl: "https://www.linkedin.com/groups/35150004/",
@@ -20,8 +24,7 @@ export const siteConfig = {
 } as const;
 
 export const navLinks = [
-  { href: "/", key: "home" },
-  { href: "/services", key: "services" },
-  { href: "/a-propos", key: "about" },
+  { href: siteConfig.businessLoginUrl, key: "clientLogin" },
   { href: "/blog", key: "blog" },
+  { href: "/academy", key: "academy" },
 ] as const;

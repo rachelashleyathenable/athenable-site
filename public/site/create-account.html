@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your account — Athenable</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" as="image" href="/site/assets/signup-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/site/assets/site.css?v=1795478763">
+</head>
+<body data-page="signup" data-root="" data-site-path="create-account.html">
+<div id="site-header"></div>
+<main id="main">
+<section class="page-hero page-hero--signup" id="create-account">
+  <video class="page-video" autoplay muted loop playsinline preload="auto" poster="/site/assets/signup-poster.jpg" aria-hidden="true">
+    <source src="/site/assets/signup-bg.mp4" type="video/mp4">
+  </video>
+  <div class="page-video__overlay" aria-hidden="true"></div>
+  <div class="container signup">
+    <div class="stack">
+      <p class="eyebrow">MedTech Innovation Suite · New client</p>
+      <h2>Your next innovation starts here.</h2>
+      <p class="lead">Create your account to access the MedTech Innovation Suite. Share your details, meet with our team to select the right plan, and gain access to the tools designed for your project.</p>
+    </div>
+
+    <ol class="signup-flow">
+      <li class="signup-step">
+        <p class="signup-step__num">01 — Get started</p>
+        <p>Submit your name, company and email address.</p>
+        <!-- MOCK: the request must be stored server-side -->
+        <form class="form" id="medtech-signup" aria-label="Create an account">
+          <label>Full name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Company<input type="text" name="company" autocomplete="organization" required></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <button class="btn btn--primary" type="submit">Continue</button>
+          <p class="hint">We only use these details to prepare your call and your account.</p>
+        </form>
+        <div class="signup-done" id="signup-next" hidden>
+          <p><strong>Thank you, your details are received.</strong> Next step: book your meeting below.</p>
+          <a class="link-light" href="#step-2">Go to step 2</a>
+        </div>
+      </li>
+      <li class="signup-step" id="step-2">
+        <p class="signup-step__num">02 — Find your plan</p>
+        <p>Schedule a short consultation with our team to identify the right subscription for your needs.</p>
+        <a class="btn btn--light" data-link="calendly" href="#" target="_blank" rel="noopener">Book a meeting</a>
+      </li>
+      <li class="signup-step">
+        <p class="signup-step__num">03 — Activate your workspace</p>
+        <p>Once payment is confirmed, we create your account and activate your selected tools.</p>
+        <a class="btn btn--light" href="payment.html">Pay my subscription</a>
+      </li>
+      <li class="signup-step">
+        <p class="signup-step__num">04 — Access your suite</p>
+        <p>Receive your username and access code, then log in to your dedicated workspace.</p>
+        <a class="btn btn--light" href="client-access.html">Log in</a>
+      </li>
+    </ol>
+
+    <div class="signup-community">
+      <h3>Stay connected with the MedTech community.</h3>
+      <p>Join the conversation in our LinkedIn group, <a data-link="linkedinGroup" href="#" target="_blank" rel="noopener">Pensée stratégique</a>,<br>and follow our latest insights on MedTech and AI on our <a data-link="instagram" href="#" target="_blank" rel="noopener">Instagram</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="/site/assets/routes.js"></script>
+<script src="/site/assets/app.js?v=1795478763"></script>
+</body>
+</html>

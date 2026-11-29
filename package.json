@@ -15,6 +15,7 @@
     "@portabletext/react": "^6.2.0",
     "@sanity/image-url": "^2.1.1",
     "@sanity/vision": "^6.5.0",
+    "@types/three": "^0.187.0",
     "@vercel/analytics": "^2.0.1",
     "@vercel/oidc": "^3.8.1",
     "ai": "^7.0.28",
@@ -29,6 +30,7 @@
     "resend": "^6.17.2",
     "sanity": "^6.5.0",
     "styled-components": "^6.4.3",
+    "three": "^0.187.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay your subscription — Athenable</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/site/assets/site.css?v=1795478763">
+</head>
+<body data-page="payment" data-root="" data-site-path="payment.html">
+<div id="site-header"></div>
+<main id="main">
+<!-- PAYMENT PAGE (prototype).
+     Card details must NEVER be collected on this page. In production, "Proceed to secure payment"
+     opens a Stripe Checkout session (or a Stripe Payment Link) created server-side for the client's plan.
+     Plan name, price and tools come from the plan agreed during the consultation. -->
+<section class="page-hero page-hero--signup">
+  <div class="container signup">
+    <div class="stack">
+      <p class="eyebrow">MedTech Innovation Suite · Subscription</p>
+      <h2>Activate your workspace.</h2>
+      <p class="lead">Your plan was selected with our team during your consultation. Complete your payment to activate your tools.</p>
+    </div>
+
+    <div class="pay-card">
+      <p class="signup-step__num">Your plan</p>
+      <dl class="pay-summary">
+        <div><dt>Plan</dt><dd>[Plan name]</dd></div>
+        <div><dt>Billing</dt><dd>[Monthly / Annual]</dd></div>
+        <div><dt>Tools included</dt><dd>[Tool 1] · [Tool 2] · [Tool 3]</dd></div>
+        <div class="pay-total"><dt>Total</dt><dd>[€ amount] <span>[excl. / incl. VAT]</span></dd></div>
+      </dl>
+      <a class="btn btn--primary pay-btn" id="pay-link" href="#">Proceed to secure payment</a>
+      <p class="pay-note">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+        Payment is handled by our secure payment provider. Athenable never sees or stores your card details.
+      </p>
+    </div>
+
+    <ol class="signup-flow">
+      <li class="signup-step">
+        <p class="signup-step__num">After payment</p>
+        <p>We create your account and activate your selected tools. You receive your username and access code by email.</p>
+        <a class="btn btn--light" href="client-access.html">Log in</a>
+      </li>
+    </ol>
+
+    <p class="body-light small">A question about your plan or invoice? <a data-link="calendly" href="#" target="_blank" rel="noopener">Book a meeting with our team</a>.</p>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="/site/assets/routes.js"></script>
+<script src="/site/assets/app.js?v=1795478763"></script>
+</body>
+</html>

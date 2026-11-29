@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Article — Athenable Journal</title>
+<meta name="description" content="The Athenable Journal: insights on pharmaceutical intelligence, supply chain, MedTech innovation, AI and strategy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/site/assets/site.css?v=1795478763">
+</head>
+<body data-page="blog" data-root="../" data-site-path="blog/article.html">
+<div id="site-header"></div>
+<main id="main">
+<div class="journal">
+  <article class="container j-article" id="j-article"></article>
+  <section class="container j-section j-related" aria-labelledby="j-rel-title">
+    <h2 class="j-section__title" id="j-rel-title">Related articles</h2>
+    <div class="j-grid" id="j-related"></div>
+  </section>
+  <section class="container j-section j-news" aria-labelledby="j-news-title">
+    <div class="j-news__inner">
+      <span data-emblem="56"></span>
+      <div class="j-news__text">
+        <p class="j-section__title" id="j-news-title">The monthly digest</p>
+        <h2>One considered letter a month.</h2>
+        <p class="j-excerpt">A selection of analyses on pharmaceutical regulation, supply continuity, MedTech and AI. No promotional emails.</p>
+      </div>
+      <!-- Prototype: nothing is sent. Production: POST /api/newsletter (provider-agnostic, HubSpot-ready). -->
+      <form class="j-news__form" novalidate>
+        <label class="j-search"><span class="sr-only">Email address</span><input type="email" name="email" placeholder="Your professional email" required autocomplete="email"></label>
+        <button class="btn btn--light" type="submit">Subscribe</button>
+        <label class="j-consent"><input type="checkbox" required> I agree to receive the Athenable Journal digest. Unsubscribe at any time.</label>
+      </form>
+      <p class="j-news__done" hidden>Thank you. Your subscription will be confirmed by email.</p>
+    </div>
+  </section>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="/site/assets/journal-data.js?v=1795478763"></script>
+<script src="/site/assets/journal.js?v=1795478763"></script>
+<script src="/site/assets/routes.js"></script>
+<script src="/site/assets/app.js?v=1795478763"></script>
+</body>
+</html>

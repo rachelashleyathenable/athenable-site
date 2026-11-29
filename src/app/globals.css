@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --color-navy: #0b2447;
-  --color-navy-2: #123468;
-  --color-blue: #1b5fad;
-  --color-blue-light: #7fa8e0;
-  --color-ice: #f4f6fa;
-  --color-ink: #0f2f5c;
-  --color-ink-muted: #52627d;
-  --color-line: rgba(15, 47, 92, 0.1);
+  /* Palette validée sur la maquette athenable-site-maquette (site.css) */
+  --color-navy: #142442;
+  --color-navy-2: #0d1830;
+  --color-blue: #2459b8;
+  --color-blue-light: #6389d9;
+  --color-icy: #bfd3ff;
+  --color-ice: #f5f8fc;
+  --color-ink: #142442;
+  --color-ink-muted: #5b6f91;
+  --color-line: #e2e9f3;
   --color-line-on-navy: rgba(255, 255, 255, 0.12);
 }
 
@@ -17,6 +19,7 @@
   --color-navy-2: var(--color-navy-2);
   --color-blue: var(--color-blue);
   --color-blue-light: var(--color-blue-light);
+  --color-icy: var(--color-icy);
   --color-ice: var(--color-ice);
   --color-ink: var(--color-ink);
   --color-ink-muted: var(--color-ink-muted);
@@ -59,4 +62,39 @@ body {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Scène 3D de l'accueil (src/components/home/scene-3d.tsx) : repli sur images
+   fixes si `prefers-reduced-motion` ou pas de WebGL (classe posée sur <html>). */
+.no-3d .scene-stage-host,
+.no-3d .scene-node-labels {
+  display: none;
+}
+
+.scene-fallback {
+  display: none;
+}
+
+.no-3d .scene-fallback {
+  display: block;
+}
+
+.scene-node-labels .node-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1px solid var(--color-line-on-navy);
+  background: rgba(13, 24, 48, 0.55);
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  backdrop-filter: blur(2px);
+  transition: opacity 0.2s ease;
+}
+
+.scene-node-labels .node-label--core {
+  border-color: var(--color-icy);
+  color: var(--color-icy);
 }

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Login — Athenable</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" as="image" href="/site/assets/login-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/site/assets/site.css?v=1795478763">
+</head>
+<body data-page="login" data-root="" data-site-path="client-access.html">
+<div id="site-header"></div>
+<main id="main">
+
+<section class="page-hero page-hero--login">
+  <video class="page-video" autoplay muted loop playsinline preload="auto" poster="/site/assets/login-poster.jpg" aria-hidden="true">
+    <source src="/site/assets/login-bg.mp4" type="video/mp4">
+  </video>
+  <div class="page-video__overlay" aria-hidden="true"></div>
+  <div class="container login-wrap">
+    <div class="stack">
+      <h1>Hello, Innovator.</h1>
+      <p class="lead">Ready to make an impact?</p>
+    </div>
+    <!-- MOCK: real login is checked server-side -->
+    <form class="form" id="login-form" aria-label="Log in">
+      <label>Username<input type="text" name="username" autocomplete="username" required></label>
+      <label>Access code<input type="password" name="code" autocomplete="current-password" required></label>
+      <button class="btn btn--primary" type="submit">Log in</button>
+      <p class="form-message" id="login-message" role="alert" hidden></p>
+      <!-- Prototype: any username opens the demo space. Real login must be checked by the server. -->
+      <p class="hint">No account yet? <a href="create-account.html">Create an account</a></p>
+    </form>
+  </div>
+</section>
+
+
+
+</main>
+<div id="site-footer"></div>
+<script src="/site/assets/routes.js"></script>
+<script src="/site/assets/app.js?v=1795478763"></script>
+</body>
+</html>

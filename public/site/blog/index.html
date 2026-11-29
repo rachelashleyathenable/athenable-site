@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athenable Journal — Perspectives on what comes next</title>
+<meta name="description" content="An editorial perspective on pharmaceutical regulation, industry transformation and the technologies shaping the future of healthcare.">
+<meta property="og:title" content="Athenable Journal">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/site/assets/site.css?v=1795478763">
+</head>
+<body data-page="blog" data-root="../" data-site-path="blog/index.html">
+<div id="site-header"></div>
+<main id="main">
+<!-- ATHENABLE JOURNAL (prototype). In production: Next.js route src/app/[locale]/blog fed by Sanity.
+     Categories, posts, authors and the featured article are managed in Sanity Studio (see sanity-schema/). -->
+<div class="journal">
+  <header class="j-hero">
+    <div class="container j-hero__inner">
+      <span class="j-hero__emblem" data-emblem="150"></span>
+      <div class="stack">
+        <p class="j-wordmark">Pharmaceutical Intelligence &amp; Industry Analysis</p>
+        <h1>Understanding the forces shaping the pharmaceutical industry.</h1>
+        <p class="lead">In-depth analysis and independent perspectives on pharmaceutical regulation, industry transformation, supply chain resilience and the technologies redefining healthcare.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="container j-section" id="j-latest" aria-labelledby="j-latest-title">
+    <h2 class="j-explore-title" id="j-latest-title">Explore our latest analysis
+      <svg viewBox="0 0 24 40" width="22" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v33M5 29l7 7 7-7"/></svg>
+    </h2>
+    <p class="sr-only" id="j-count" aria-live="polite"></p>
+
+    <div class="j-explore">
+      <div class="j-topics" id="j-topics" role="group" aria-label="Filter by topic">
+        <div class="j-topics__track"><span class="j-lamp" aria-hidden="true"></span></div>
+      </div>
+      <p class="j-topic-desc" id="j-topic-desc" aria-live="polite">Every publication, across the five editorial pillars.</p>
+      <div class="j-tools">
+        <label class="j-search"><span class="sr-only">Search articles</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+          <input type="search" id="j-search" placeholder="Search by title, summary or tag" autocomplete="off">
+        </label>
+        <label class="j-sort"><span class="sr-only">Editorial format</span>
+          <select id="j-format"><option value="">All formats</option></select>
+        </label>
+        <label class="j-sort"><span class="sr-only">Sort articles</span>
+          <select id="j-sort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="featured">Featured first</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="j-grid" id="j-grid"></div>
+    <div class="j-none" id="j-none" hidden><span data-emblem="40"></span><p>No article matches your search yet.</p></div>
+  </section>
+
+
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="/site/assets/journal-data.js?v=1795478763"></script>
+<script src="/site/assets/journal.js?v=1795478763"></script>
+<script src="/site/assets/routes.js"></script>
+<script src="/site/assets/app.js?v=1795478763"></script>
+</body>
+</html>

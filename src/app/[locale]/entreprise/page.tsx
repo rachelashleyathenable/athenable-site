@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { VideoBackground } from "@/components/video-background";
-import { siteConfig } from "@/lib/site-config";
 
 export async function generateMetadata({
   params,
@@ -53,12 +52,7 @@ export default async function EnterprisePage({
             </span>
           </Link>
 
-          <a
-            href={siteConfig.calendly}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cardClass}
-          >
+          <Link href="/entreprise/creer-un-compte" className={cardClass}>
             <h2 className="mb-2 font-display text-xl font-bold text-navy">
               {t("prospectCardTitle")}
             </h2>
@@ -68,7 +62,7 @@ export default async function EnterprisePage({
             <span className="text-sm font-semibold text-blue group-hover:underline">
               {t("prospectCardCta")} →
             </span>
-          </a>
+          </Link>
         </div>
       </div>
     </section>
