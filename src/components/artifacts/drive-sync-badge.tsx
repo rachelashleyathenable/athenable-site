@@ -60,7 +60,7 @@ export default function DriveSyncBadge({ app }: { app: string }) {
       {open ? (
         <div style={{ width: 256, borderRadius: 12, border: "1px solid #e2e8f0", background: "#fff", boxShadow: "0 4px 16px rgba(0,0,0,0.15)", padding: 12, fontSize: 13 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-            <span style={{ fontWeight: 600, color: "#0f172a" }}>Google Drive</span>
+            <span style={{ fontWeight: 600, color: "#0f172a" }}>Google</span>
             <button onClick={() => setOpen(false)} aria-label="Fermer" style={{ border: 0, background: "none", color: "#94a3b8", cursor: "pointer", fontSize: 14 }}>
               ✕
             </button>
@@ -68,9 +68,10 @@ export default function DriveSyncBadge({ app }: { app: string }) {
           {status.connected ? (
             <>
               <p style={{ color: "#475569", margin: 0 }}>
-                Connecté · dernière synchro : {formatRelative(status.lastSyncedAt)}
+                Connecté · dernière synchro Drive : {formatRelative(status.lastSyncedAt)}
                 {status.lastStatus === "error" ? " (erreur, réessaiera automatiquement)" : ""}
               </p>
+              <p style={{ color: "#475569", margin: "8px 0 0" }}>L&apos;assistant peut aussi consulter tes emails (lecture seule) pour répondre à tes questions.</p>
               <button
                 onClick={syncNow}
                 disabled={syncing}
@@ -81,12 +82,15 @@ export default function DriveSyncBadge({ app }: { app: string }) {
             </>
           ) : (
             <>
-              <p style={{ color: "#475569", margin: 0 }}>Sauvegarde automatique (chaque nuit) des documents et fichiers vers ton Google Drive.</p>
+              <p style={{ color: "#475569", margin: 0 }}>
+                Sauvegarde automatique (chaque nuit) des documents et fichiers vers ton Google Drive, et permet à
+                l&apos;assistant de consulter tes emails (lecture seule) pour répondre à tes questions.
+              </p>
               <a
                 href="/api/client/oauth/google/start"
                 style={{ marginTop: 8, display: "block", width: "100%", textAlign: "center", borderRadius: 8, background: "#2563eb", color: "#fff", padding: "6px 0", fontSize: 13, textDecoration: "none" }}
               >
-                Connecter Google Drive
+                Connecter Google
               </a>
             </>
           )}

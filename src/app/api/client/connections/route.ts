@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { CLIENT_COOKIE, verifySessionToken } from "@/lib/clients";
+import { isGmailConnected } from "@/lib/google-oauth";
 
 // Statut des connecteurs externes pour le client courant, pour le panneau
 // "Mes connexions" des artéfacts réhébergés (remplace
@@ -14,6 +15,7 @@ export async function GET() {
   if (!slug) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
   const hubspotReady = Boolean(process.env.HUBSPOT_TOKEN_MINOVA?.trim());
+  const gmailReady = await isGmailConnected(slug);
 
   return NextResponse.json({
     connections: {
@@ -23,7 +25,7 @@ export async function GET() {
       downloads: "granted",
       Athenable: "granted",
       HubSpot: hubspotReady ? "granted" : "server_not_connected",
-      Gmail: "server_not_connected",
+      Gmail: gmailReady ? "granted" : "server_not_connected",
       "Microsoft 365": "server_not_connected",
     },
   });
