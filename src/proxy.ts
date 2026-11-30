@@ -20,9 +20,21 @@ const SITE_FILE_MAP: Record<string, string> = {
   "/nl/blog": "/site/blog/index.html",
   "/blog/article": "/site/blog/article.html",
   "/academy": "/site/academy/index.html",
+  "/en/academy": "/site/academy/index.html",
+  "/fr/academy": "/site/academy/index.html",
+  "/nl/academy": "/site/academy/index.html",
   "/client-access": "/site/client-access.html",
+  "/en/client-access": "/site/client-access.html",
+  "/fr/client-access": "/site/client-access.html",
+  "/nl/client-access": "/site/client-access.html",
   "/create-account": "/site/create-account.html",
+  "/en/create-account": "/site/create-account.html",
+  "/fr/create-account": "/site/create-account.html",
+  "/nl/create-account": "/site/create-account.html",
   "/payment": "/site/payment.html",
+  "/en/payment": "/site/payment.html",
+  "/fr/payment": "/site/payment.html",
+  "/nl/payment": "/site/payment.html",
 };
 
 function checkAdminAuth(request: NextRequest) {

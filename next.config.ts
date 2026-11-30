@@ -23,12 +23,20 @@ const nextConfig: NextConfig = {
     );
 
     // La maquette est servie telle quelle (public/site/*, cf. src/proxy.ts) :
-    // les anciennes adresses React pointent maintenant vers ses pages.
-    const siteRedirects = [
-      { source: "/entreprise", destination: "/client-access" },
-      { source: "/entreprise/connexion", destination: "/client-access" },
-      { source: "/entreprise/creer-un-compte", destination: "/create-account" },
-    ].map((r) => ({ ...r, permanent: true }));
+    // les anciennes adresses React pointent maintenant vers ses pages, quelle
+    // que soit la langue (la maquette elle-même n'est pas localisée).
+    const siteRoutes = [
+      { from: "entreprise", to: "/client-access" },
+      { from: "entreprise/connexion", to: "/client-access" },
+      { from: "entreprise/creer-un-compte", to: "/create-account" },
+    ];
+    const siteRedirects = siteRoutes.flatMap(({ from, to }) =>
+      locales.map((prefix) => ({
+        source: `${prefix}/${from}`,
+        destination: to,
+        permanent: true,
+      })),
+    );
 
     return [...legacyRedirects, ...siteRedirects];
   },
